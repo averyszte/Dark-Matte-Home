@@ -41,6 +41,7 @@ function createBeam(width: number, height: number): Beam {
 
 export function BeamsBackground({
   className,
+  children,
   intensity = "strong",
 }: AnimatedGradientBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -147,7 +148,7 @@ export function BeamsBackground({
   return (
     <div
       className={cn(
-        "absolute inset-0 overflow-hidden bg-neutral-950",
+        "relative w-full overflow-hidden bg-neutral-950",
         className,
       )}
     >
@@ -162,6 +163,9 @@ export function BeamsBackground({
         transition={{ duration: 10, ease: "easeInOut", repeat: Number.POSITIVE_INFINITY }}
         style={{ backdropFilter: "blur(50px)" }}
       />
+      <div className="relative z-10 w-full">
+        {children}
+      </div>
     </div>
   );
 }
