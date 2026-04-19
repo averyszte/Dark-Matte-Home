@@ -1,0 +1,4 @@
+[build]
+base = "artifacts/homepage"
+command = "pnpm run build"
+publish = "dist"
