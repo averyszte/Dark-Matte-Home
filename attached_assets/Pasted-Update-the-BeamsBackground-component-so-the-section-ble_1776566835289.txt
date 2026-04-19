@@ -1,0 +1,53 @@
+Update the BeamsBackground component so the section blends better with surrounding sections.
+
+Make these exact changes:
+
+1. Add a bottom fade so the background fades to 0 opacity near the bottom and blends into the next section.
+2. Add a subtle top blend under the header, but do NOT let the effect visually run through the header itself.
+3. Keep the header area cleaner and darker for readability.
+4. Do this with overlay gradients / masks, not by reducing opacity of the whole section.
+5. Keep the current beams effect intact.
+
+In beams-background.tsx, update the root wrapper and add two overlay divs:
+
+- Add `isolate` to the root container class.
+- Keep canvas and motion overlay as they are.
+- Add a top gradient overlay that softly darkens the top 80–120px of the section so it transitions nicely beneath the header.
+- Add a bottom gradient overlay that fades the entire section to transparent at the bottom so the next section can show through.
+
+Use something like this structure inside the main wrapper:
+
+```tsx
+<div
+  className={cn(
+    "relative isolate min-h-screen w-full overflow-hidden bg-neutral-950",
+    className
+  )}
+>
+  <canvas
+    ref={canvasRef}
+    className="absolute inset-0"
+    style={{ filter: "blur(15px)" }}
+  />
+
+  <motion.div
+    className="absolute inset-0 bg-neutral-950/5"
+    animate={{ opacity: [0.05, 0.15, 0.05] }}
+    transition={{
+      duration: 10,
+      ease: "easeInOut",
+      repeat: Number.POSITIVE_INFINITY,
+    }}
+    style={{ backdropFilter: "blur(50px)" }}
+  />
+
+  {/* top blend under header */}
+  <div className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-28 bg-gradient-to-b from-neutral-950 via-neutral-950/70 to-transparent" />
+
+  {/* bottom fade into next section */}
+  <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-32 bg-gradient-to-t from-neutral-950/0 via-neutral-950/25 to-neutral-950/95" />
+  
+  <div className="relative z-10 flex h-screen w-full items-center justify-center">
+    ...
+  </div>
+</div>

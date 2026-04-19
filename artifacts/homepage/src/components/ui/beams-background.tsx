@@ -148,7 +148,7 @@ export function BeamsBackground({
   return (
     <div
       className={cn(
-        "relative w-full overflow-hidden bg-neutral-950",
+        "relative isolate w-full overflow-hidden bg-neutral-950",
         className,
       )}
     >
@@ -163,6 +163,13 @@ export function BeamsBackground({
         transition={{ duration: 10, ease: "easeInOut", repeat: Number.POSITIVE_INFINITY }}
         style={{ backdropFilter: "blur(50px)" }}
       />
+
+      {/* top blend under header */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-28 bg-gradient-to-b from-neutral-950 via-neutral-950/70 to-transparent" />
+
+      {/* bottom fade into next section */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-32 bg-gradient-to-t from-neutral-950/0 via-neutral-950/25 to-neutral-950/95" />
+
       <div className="relative z-10 w-full">
         {children}
       </div>
