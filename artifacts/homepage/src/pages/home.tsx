@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { BeamsBackground } from "@/components/ui/beams-background";
 
 const WORDS = [
   { text: "Design", delay: 0 },
@@ -25,22 +25,6 @@ const FEATURES = [
 ];
 
 export default function Home() {
-  const heroRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!heroRef.current) return;
-      const { clientX, clientY } = e;
-      const { innerWidth, innerHeight } = window;
-      const x = (clientX / innerWidth - 0.5) * 24;
-      const y = (clientY / innerHeight - 0.5) * 24;
-      heroRef.current.style.setProperty("--glow-x", `${50 + x}%`);
-      heroRef.current.style.setProperty("--glow-y", `${50 + y}%`);
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
-
   return (
     <div className="homepage-root">
       <nav className="homepage-nav">
@@ -52,12 +36,7 @@ export default function Home() {
         </ul>
       </nav>
 
-      <section
-        className="homepage-hero"
-        ref={heroRef}
-        style={{ "--glow-x": "50%", "--glow-y": "50%" } as React.CSSProperties}
-      >
-        <div className="homepage-hero-glow" />
+      <BeamsBackground className="homepage-hero" intensity="medium">
         <div className="homepage-hero-content">
           <div className="homepage-eyebrow">
             <span className="homepage-dot" />
@@ -89,7 +68,7 @@ export default function Home() {
             <button className="homepage-btn-ghost">Get in touch &rarr;</button>
           </div>
         </div>
-      </section>
+      </BeamsBackground>
 
       <div className="homepage-marquee-wrap" aria-hidden>
         <div className="homepage-marquee">
