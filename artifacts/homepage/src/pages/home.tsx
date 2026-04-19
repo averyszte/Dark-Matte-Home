@@ -43,7 +43,6 @@ export default function Home() {
 
   return (
     <div className="homepage-root">
-      {/* NAV */}
       <nav className="homepage-nav">
         <span className="homepage-logo">Studio</span>
         <ul className="homepage-nav-links">
@@ -53,7 +52,6 @@ export default function Home() {
         </ul>
       </nav>
 
-      {/* HERO */}
       <section
         className="homepage-hero"
         ref={heroRef}
@@ -91,14 +89,8 @@ export default function Home() {
             <button className="homepage-btn-ghost">Get in touch &rarr;</button>
           </div>
         </div>
-
-        <div className="homepage-scroll-hint">
-          <span className="homepage-scroll-line" />
-          <span className="homepage-scroll-label">Scroll</span>
-        </div>
       </section>
 
-      {/* MARQUEE */}
       <div className="homepage-marquee-wrap" aria-hidden>
         <div className="homepage-marquee">
           {["Interaction", "Typography", "Motion", "Systems", "Identity", "Strategy", "Interaction", "Typography", "Motion", "Systems", "Identity", "Strategy"].map(
@@ -111,7 +103,6 @@ export default function Home() {
         </div>
       </div>
 
-      {/* FEATURES */}
       <section className="homepage-features" id="work">
         <div className="homepage-section-label">Principles</div>
         <div className="homepage-features-grid">
@@ -125,7 +116,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA */}
       <section className="homepage-cta" id="contact">
         <div className="homepage-cta-inner">
           <p className="homepage-cta-eyebrow">Let's build together</p>
@@ -138,7 +128,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FOOTER */}
       <footer className="homepage-footer">
         <span className="homepage-footer-logo">Studio</span>
         <span className="homepage-footer-copy">&copy; 2026</span>
