@@ -55,10 +55,12 @@
 /* ─── HOMEPAGE ROOT ─────────────────────────────────── */
 .homepage-root {
   min-height: 100svh;
-  background: #0a0a0a;
+  background: transparent;
   color: hsl(0 0% 90%);
   display: flex;
   flex-direction: column;
+  position: relative;
+  z-index: 1;
 }
 
 /* ─── NAV ────────────────────────────────────────────── */
@@ -275,11 +277,11 @@
 
 /* ─── MARQUEE ─────────────────────────────────────────── */
 .homepage-marquee-wrap {
-  border-top: 1px solid hsl(0 0% 11%);
-  border-bottom: 1px solid hsl(0 0% 11%);
+  border-top: 1px solid hsl(0 0% 11% / 0.6);
+  border-bottom: 1px solid hsl(0 0% 11% / 0.6);
   overflow: hidden;
   padding: 1.125rem 0;
-  background: #0a0a0a;
+  background: transparent;
 }
 
 .homepage-marquee {
@@ -332,13 +334,14 @@
 
 .homepage-feature-card {
   padding: 2.5rem;
-  background: #0a0a0a;
+  background: hsl(0 0% 4% / 0.6);
   transition: background 0.25s;
   border: 1px solid hsl(0 0% 11%);
+  backdrop-filter: blur(4px);
 }
 
 .homepage-feature-card:hover {
-  background: hsl(0 0% 7.5%);
+  background: hsl(0 0% 7% / 0.7);
 }
 
 .homepage-feature-num {
